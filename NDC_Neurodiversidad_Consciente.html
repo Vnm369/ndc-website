@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDC – Neurodiversidad Consciente | Interocepción y Experiencia Autista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1a1814;
+    --paper: #f5f1ea;
+    --warm-white: #faf8f4;
+    --sand: #e8e0d0;
+    --clay: #c4a882;
+    --terracotta: #9b6b4a;
+    --sage: #7a8c72;
+    --deep-sage: #4a5c43;
+    --mist: #b8c4be;
+    --bone: #d4c9b5;
+    --accent: #8b5e3c;
+    --text-primary: #2a2520;
+    --text-secondary: #5a5248;
+    --text-light: #8a837a;
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+
+    --section-pad: clamp(80px, 10vw, 140px);
+    --container: 1100px;
+    --col-gap: clamp(24px, 4vw, 60px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 60px);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 300; }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  p { font-size: clamp(0.95rem, 1.5vw, 1.05rem); color: var(--text-secondary); line-height: 1.8; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px clamp(20px, 5vw, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245, 241, 234, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 168, 130, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-cta {
+    background: var(--terracotta);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.06em;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 90px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 110%;
+    background: linear-gradient(160deg, var(--sand) 0%, var(--bone) 60%, var(--mist) 100%);
+    clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    top: 50%;
+    right: 8%;
+    transform: translateY(-50%);
+    width: clamp(280px, 35vw, 480px);
+    height: clamp(280px, 35vw, 480px);
+    border-radius: 50%;
+    border: 1px solid rgba(196, 168, 130, 0.4);
+    z-index: 1;
+  }
+
+  .hero-bg-circle::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 168, 130, 0.25);
+  }
+
+  .hero-bg-circle::after {
+    content: '';
+    position: absolute;
+    inset: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 168, 130, 0.15);
+  }
+
+  .hero-content {
+    padding: var(--section-pad) 0;
+    padding-right: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .hero-headline {
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-audience {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--bone);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .hero-audience p {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  .audience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .audience-tag {
+    padding: 6px 14px;
+    border: 1px solid var(--bone);
+    border-radius: 1px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.4);
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--terracotta);
+    color: #fff;
+    padding: 16px 32px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(155,107,74,0.25); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 16px 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    border-bottom: 1px solid var(--bone);
+  }
+  .btn-secondary:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  /* ── SECTION BASE ── */
+  section { padding: var(--section-pad) 0; }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--col-gap);
+    margin-bottom: 72px;
+    align-items: start;
+  }
+
+  .section-header-full {
+    max-width: 700px;
+    margin-bottom: 72px;
+  }
+
+  .section-header-full .label { margin-bottom: 20px; display: block; }
+  .section-header-full h2 { margin-bottom: 20px; }
+  .section-header-full p { font-size: 1.05rem; }
+
+  /* ── PROBLEM REFRAME ── */
+  #problem {
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #problem::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--terracotta), var(--clay), transparent);
+  }
+
+  #problem .label { color: var(--clay); }
+  #problem h2 { color: var(--paper); }
+  #problem p { color: rgba(245,241,234,0.65); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 60px;
+  }
+
+  .problem-cell {
+    padding: 48px;
+    background: var(--ink);
+    position: relative;
+  }
+
+  .problem-cell.highlight {
+    background: #22201b;
+  }
+
+  .problem-cell-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .problem-cell-label::before { content: ''; width: 20px; height: 1px; background: var(--clay); }
+
+  .problem-cell h3 {
+    color: var(--paper);
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    margin-bottom: 16px;
+  }
+
+  .problem-statement {
+    font-size: 1.4rem;
+    font-family: var(--font-display);
+    color: rgba(245,241,234,0.9);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .problem-quote {
+    padding-left: 24px;
+    border-left: 2px solid var(--terracotta);
+    margin: 32px 0;
+  }
+
+  .problem-quote p {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: rgba(245,241,234,0.85) !important;
+    line-height: 1.6;
+  }
+
+  /* ── CORE CONCEPT ── */
+  #concept { background: var(--warm-white); }
+
+  .concept-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+
+  .concept-definition {
+    background: var(--paper);
+    border: 1px solid var(--bone);
+    padding: 48px;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .concept-definition::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 40px;
+    font-family: var(--font-display);
+    font-size: 6rem;
+    color: var(--clay);
+    line-height: 1;
+    opacity: 0.4;
+  }
+
+  .concept-definition p {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .arch-layer {
+    padding: 20px 28px;
+    border-left: 3px solid var(--bone);
+    position: relative;
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .arch-layer:hover {
+    border-left-color: var(--terracotta);
+    background: var(--paper);
+    transform: translateX(4px);
+  }
+
+  .arch-layer-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--clay);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .arch-layer h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .arch-layer p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .arch-arrow {
+    width: 3px;
+    height: 16px;
+    background: linear-gradient(to bottom, var(--bone), transparent);
+    margin-left: 13px;
+  }
+
+  .concept-principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--bone);
+    border: 1px solid var(--bone);
+  }
+
+  .principle {
+    background: var(--warm-white);
+    padding: 40px 32px;
+    transition: background 0.2s;
+  }
+
+  .principle:hover { background: var(--paper); }
+
+  .principle-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--clay);
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .principle h4 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  /* ── AUTHORITY ── */
+  #authority {
+    background: var(--paper);
+    border-top: 1px solid var(--bone);
+  }
+
+  .authority-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--col-gap);
+    align-items: start;
+  }
+
+  .authority-portrait {
+    position: relative;
+  }
+
+  .portrait-frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(145deg, var(--sand) 0%, var(--mist) 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .portrait-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(150deg, var(--sand), var(--bone) 50%, var(--mist));
+    color: var(--text-light);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .portrait-caption {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--bone);
+  }
+
+  .portrait-caption strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    display: block;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .portrait-caption span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  .authority-bio p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+  }
+
+  .authority-bio p:first-of-type {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+
+  .credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--bone);
+  }
+
+  .credential {
+    padding: 8px 16px;
+    background: var(--warm-white);
+    border: 1px solid var(--bone);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    border-radius: 1px;
+  }
+
+  /* ── EDUCATION SECTION ── */
+  #education { background: var(--warm-white); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--bone);
+    border: 1px solid var(--bone);
+  }
+
+  .pillar-card {
+    background: var(--warm-white);
+    padding: 48px 36px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    overflow: hidden;
+  }
+
+  .pillar-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .pillar-card:hover::after { transform: scaleX(1); }
+  .pillar-card:hover { background: var(--paper); }
+
+  .pillar-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 28px;
+    opacity: 0.6;
+  }
+
+  .pillar-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .pillar-card .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    margin-top: 24px;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .pillar-card:hover .read-more { gap: 14px; }
+
+  /* ── VALUE LADDER ── */
+  #ladder {
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #ladder::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 50%;
+    height: 80%;
+    background: radial-gradient(ellipse at bottom right, rgba(155,107,74,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #ladder .label { color: var(--clay); }
+  #ladder h2 { color: var(--paper); }
+  #ladder p { color: rgba(245,241,234,0.65); }
+
+  .ladder-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ladder-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 48px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .ladder-item:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(196,168,130,0.2);
+    transform: translateX(4px);
+  }
+
+  .ladder-item.featured {
+    background: rgba(155,107,74,0.12);
+    border-color: rgba(155,107,74,0.3);
+  }
+
+  .ladder-step {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    color: rgba(196,168,130,0.3);
+    font-weight: 300;
+    text-align: center;
+  }
+
+  .ladder-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--paper);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .ladder-content p { font-size: 0.9rem; margin: 0; color: rgba(245,241,234,0.55); }
+
+  .ladder-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clay);
+    background: rgba(196,168,130,0.1);
+    padding: 8px 14px;
+    border: 1px solid rgba(196,168,130,0.2);
+    text-align: center;
+  }
+
+  .ladder-tag.soon {
+    color: rgba(196,168,130,0.4);
+    background: transparent;
+    border-color: rgba(196,168,130,0.1);
+  }
+
+  /* ── LEAD MAGNET ── */
+  #magnet {
+    background: linear-gradient(135deg, var(--deep-sage) 0%, #3a4a35 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #magnet::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(122,140,114,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .magnet-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .magnet-content .label { color: rgba(196,168,130,0.8); }
+
+  .magnet-content h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .magnet-content p { color: rgba(255,255,255,0.65); margin-bottom: 12px; }
+
+  .magnet-list {
+    list-style: none;
+    margin: 32px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .magnet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .magnet-list li::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border: 1px solid rgba(196,168,130,0.5);
+    border-radius: 50%;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(196,168,130,0.15);
+  }
+
+  .magnet-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 48px;
+    border-radius: 2px;
+  }
+
+  .magnet-form h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .magnet-form p {
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 8px;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    border-radius: 1px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus { border-color: rgba(196,168,130,0.6); }
+
+  .form-group select {
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .form-group select option { background: #2a2520; }
+
+  .form-note {
+    font-size: 0.78rem !important;
+    color: rgba(255,255,255,0.35) !important;
+    margin-top: 16px !important;
+  }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: var(--deep-sage);
+    padding: 16px 32px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    width: 100%;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 24px;
+  }
+  .btn-white:hover { background: var(--clay); color: #fff; }
+
+  /* ── TRUST / TESTIMONIALS ── */
+  #trust { background: var(--paper); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--bone);
+    border: 1px solid var(--bone);
+    margin-bottom: 64px;
+  }
+
+  .testimonial {
+    background: var(--paper);
+    padding: 48px 36px;
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--clay);
+    line-height: 0.8;
+    display: block;
+    margin-bottom: 20px;
+    opacity: 0.4;
+  }
+
+  .testimonial blockquote {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .testimonial-author span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+  }
+
+  .trust-logos {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px;
+    border: 1px solid var(--bone);
+  }
+
+  .trust-logo-item {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    opacity: 0.6;
+  }
+
+  /* ── FINAL CTA ── */
+  #final-cta {
+    background: var(--paper);
+    border-top: 1px solid var(--bone);
+    text-align: center;
+    padding: calc(var(--section-pad) * 1.5) 0;
+  }
+
+  #final-cta .label { margin-bottom: 20px; display: block; }
+  #final-cta h2 { max-width: 700px; margin: 0 auto 24px; }
+  #final-cta p { max-width: 540px; margin: 0 auto 48px; }
+
+  .final-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,241,234,0.45);
+    padding: 48px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: rgba(245,241,234,0.7);
+  }
+
+  .footer-brand span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    opacity: 0.6;
+    margin-top: 3px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(245,241,234,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--clay); }
+
+  .footer-copy {
+    font-size: 0.78rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--clay);
+    margin: 24px 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-bg-shape { display: none; }
+    .hero-visual { display: none; }
+    .hero-content { padding-right: 0; }
+    .section-header { grid-template-columns: 1fr; gap: 20px; }
+    .concept-intro { grid-template-columns: 1fr; gap: 40px; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .concept-principles { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .authority-inner { grid-template-columns: 1fr; }
+    .magnet-inner { grid-template-columns: 1fr; gap: 40px; }
+    .ladder-item { grid-template-columns: 50px 1fr; }
+    .ladder-tag { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    NDC
+    <span>Neurodiversidad Consciente</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#concept">Interocepción</a></li>
+    <li><a href="#education">Recursos</a></li>
+    <li><a href="#ladder">Formación</a></li>
+    <li><a href="#magnet" class="nav-cta">Guía gratuita</a></li>
+  </ul>
+</nav>
+
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-circle"></div>
+
+  <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; width: 100%;">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="label">NDC — Neurodiversidad Consciente</span>
+      </div>
+
+      <h1 class="hero-headline">
+        La experiencia<br>
+        empieza<br>
+        <em>en el cuerpo</em>
+      </h1>
+
+      <p class="hero-sub">
+        La interocepción no es una habilidad que se entrena.<br>
+        Es el sistema mediante el cual el organismo se lee a sí mismo.<br>
+        Antes del pensamiento. Antes del lenguaje. Antes de la conducta.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#magnet" class="btn-primary">
+          Acceder a la guía gratuita
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#concept" class="btn-secondary">
+          Explorar el marco conceptual
+        </a>
+      </div>
+
+      <div class="hero-audience">
+        <p>Para quienes acompañan</p>
+        <div class="audience-tags">
+          <span class="audience-tag">Terapeutas ocupacionales</span>
+          <span class="audience-tag">Fonoaudiólogos</span>
+          <span class="audience-tag">Psicólogos</span>
+          <span class="audience-tag">Educadores</span>
+          <span class="audience-tag">Familias</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Conceptual visual: concentric rings representing interoceptive layers -->
+      <svg viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:420px; opacity:0; animation: fadeUp 1.2s ease 0.6s forwards;">
+        <!-- Outermost: Behavior -->
+        <circle cx="220" cy="240" r="200" stroke="#C4A882" stroke-width="0.8" stroke-dasharray="4 8" opacity="0.4"/>
+        <!-- Context / Relationship -->
+        <circle cx="220" cy="240" r="165" stroke="#C4A882" stroke-width="0.8" opacity="0.35"/>
+        <!-- Emotion / Cognition -->
+        <circle cx="220" cy="240" r="128" stroke="#9B6B4A" stroke-width="1" opacity="0.45"/>
+        <!-- Interoceptive signal -->
+        <circle cx="220" cy="240" r="90" stroke="#9B6B4A" stroke-width="1.5" opacity="0.55"/>
+        <!-- Core: nervous system -->
+        <circle cx="220" cy="240" r="52" stroke="#9B6B4A" stroke-width="2" opacity="0.7"/>
+        <circle cx="220" cy="240" r="20" fill="#9B6B4A" opacity="0.2"/>
+        <circle cx="220" cy="240" r="7" fill="#9B6B4A" opacity="0.5"/>
+
+        <!-- Labels -->
+        <text x="220" y="34" text-anchor="middle" font-family="'DM Mono', monospace" font-size="9" fill="#9B6B4A" letter-spacing="2" opacity="0.7">CONDUCTA</text>
+        <text x="220" y="70" text-anchor="middle" font-family="'DM Mono', monospace" font-size="8" fill="#C4A882" letter-spacing="2" opacity="0.6">VÍNCULO · CONTEXTO</text>
+        <text x="220" y="110" text-anchor="middle" font-family="'DM Mono', monospace" font-size="8" fill="#C4A882" letter-spacing="2" opacity="0.55">EMOCIÓN · COGNICIÓN</text>
+        <text x="220" y="152" text-anchor="middle" font-family="'DM Mono', monospace" font-size="8" fill="#9B6B4A" letter-spacing="2" opacity="0.6">SEÑAL INTEROCEPTIVA</text>
+        <text x="220" y="193" text-anchor="middle" font-family="'DM Mono', monospace" font-size="8" fill="#9B6B4A" letter-spacing="1.5" opacity="0.65">SISTEMA NERVIOSO</text>
+        <text x="220" y="246" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="11" fill="#9B6B4A" opacity="0.85">cuerpo</text>
+
+        <!-- Radial lines -->
+        <line x1="220" y1="188" x2="220" y2="40" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+        <line x1="220" y1="292" x2="220" y2="440" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+        <line x1="168" y1="240" x2="20" y2="240" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+        <line x1="272" y1="240" x2="420" y2="240" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     PROBLEM REFRAME
+════════════════════════════════ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header-full fade-up">
+      <span class="label">El problema de fondo</span>
+      <h2>Intervenimos antes<br>de haber escuchado<br><em style="font-style:italic; color:var(--clay);">al cuerpo</em></h2>
+      <div class="divider"></div>
+      <p>Durante décadas, los marcos dominantes han situado la conducta como punto de partida de la intervención. Observamos lo que se hace. Medimos lo que se dice. Y desde ahí, intervenimos. Pero hay algo que ocurre antes. Algo que el cuerpo ya está organizando en silencio.</p>
+    </div>
+
+    <div class="problem-grid fade-up">
+      <div class="problem-cell">
+        <div class="problem-cell-label">El modelo dominante</div>
+        <p class="problem-statement">
+          "La conducta es el problema.<br>Modificarla es la solución."
+        </p>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8;">El enfoque conductual y cognitivo ha aportado herramientas valiosas. Pero opera sobre la superficie del proceso. Toma lo observable como origen y diseña respuestas sobre eso.</p>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8; margin-top: 16px;">El resultado: intervenciones que controlan, pero no organizan. Que cambian la forma, pero no la raíz.</p>
+      </div>
+
+      <div class="problem-cell highlight">
+        <div class="problem-cell-label">Una lectura diferente</div>
+        <p class="problem-statement" style="color: var(--clay);">
+          "La conducta es una expresión.<br>El cuerpo es el origen."
+        </p>
+        <div class="problem-quote">
+          <p>"Antes de que el pensamiento, la emoción o la conducta se hagan visibles, el sistema nervioso ya está organizando la experiencia."</p>
+        </div>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8;">Leer desde el cuerpo no significa ignorar la conducta. Significa leerla desde el lugar correcto: como manifestación de un estado fisiológico que ya ocurrió.</p>
+      </div>
+
+      <div class="problem-cell">
+        <div class="problem-cell-label">La consecuencia clínica</div>
+        <h3 style="color: var(--paper); margin-bottom: 16px;">Lo que se pierde cuando intervenimos demasiado rápido</h3>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8;">Cuando la intervención precede a la lectura, perdemos información esencial: el estado corporal desde el cual la persona está respondiendo. Perdemos la posibilidad de acompañar desde ahí.</p>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8; margin-top: 16px;">Y en el proceso, pedimos al sistema nervioso una regulación que aún no puede sostener.</p>
+      </div>
+
+      <div class="problem-cell highlight">
+        <div class="problem-cell-label">La pregunta que reorganiza todo</div>
+        <h3 style="color: var(--paper); margin-bottom: 16px;">¿Qué está sintiendo el cuerpo en este momento?</h3>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8;">No: ¿qué está haciendo? No: ¿por qué lo hace? Sino: desde qué organización corporal está respondiendo este sistema nervioso ahora.</p>
+        <p style="color: rgba(245,241,234,0.5); font-size: 0.9rem; line-height: 1.8; margin-top: 16px;">Esa pregunta cambia todo lo que viene después.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     CORE CONCEPT
+════════════════════════════════ -->
+<section id="concept">
+  <div class="container">
+    <div class="section-header-full fade-up">
+      <span class="label">Marco conceptual</span>
+      <h2>Interocepción:<br>el sistema que<br>nos hace legibles <em style="font-style:italic; color:var(--terracotta);">para nosotros mismos</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="concept-intro fade-up">
+      <div>
+        <p style="font-size: 1.05rem; margin-bottom: 20px;">La interocepción es el proceso mediante el cual el sistema nervioso registra, integra y lee lo que ocurre dentro del cuerpo. No es una habilidad que se adquiere. No es una tarea que se entrena. Es una función biológica continua que opera en silencio.</p>
+
+        <p style="font-size: 1.05rem; margin-bottom: 20px;">A través de ella, el cuerpo registra ritmo cardíaco, respiración, tensión muscular, temperatura, nivel de energía. Estas señales no son datos puntuales: son el fondo dinámico desde el cual el organismo percibe, responde y se relaciona.</p>
+
+        <p style="font-size: 1.05rem; margin-bottom: 32px;">Cuando decimos "estoy cansado", "algo no se siente bien" o "me siento tranquilo", no comenzamos desde una idea. Comenzamos desde una lectura corporal. La emoción, el pensamiento, la conducta: todo emerge de ahí.</p>
+
+        <div class="concept-definition">
+          <p>La interocepción no es el punto de llegada de la conciencia. Es el suelo silencioso desde el cual toda experiencia es posible.</p>
+        </div>
+      </div>
+
+      <div class="arch-diagram">
+        <p style="font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 28px;">Arquitectura corporal de la experiencia</p>
+
+        <div class="arch-layer">
+          <div class="arch-layer-num">01 — Base</div>
+          <h4>Registros interoceptivos</h4>
+          <p>Señales continuas del interior: ritmo, tensión, temperatura, energía</p>
+        </div>
+        <div class="arch-arrow"></div>
+        <div class="arch-layer">
+          <div class="arch-layer-num">02 — Organización</div>
+          <h4>Estado corporal</h4>
+          <p>El sistema nervioso integra las señales y configura disponibilidad interna</p>
+        </div>
+        <div class="arch-arrow"></div>
+        <div class="arch-layer">
+          <div class="arch-layer-num">03 — Proceso</div>
+          <h4>Organización emocional</h4>
+          <p>La emoción emerge como configuración corporal con sentido, no como evento mental</p>
+        </div>
+        <div class="arch-arrow"></div>
+        <div class="arch-layer">
+          <div class="arch-layer-num">04 — Integración</div>
+          <h4>Acceso cognitivo</h4>
+          <p>El pensamiento, el lenguaje y el aprendizaje son posibles cuando el cuerpo los sostiene</p>
+        </div>
+        <div class="arch-arrow"></div>
+        <div class="arch-layer">
+          <div class="arch-layer-num">05 — Superficie</div>
+          <h4>Conducta observable</h4>
+          <p>Lo que se ve: expresión del proceso que ya ocurrió, no su origen</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-principles fade-up">
+      <div class="principle">
+        <span class="principle-num">— 01</span>
+        <h4>La regulación no es control</h4>
+        <p>Regularse no significa suprimir la activación. Es la capacidad del sistema nervioso de sostenerse con coherencia. Emerge cuando el cuerpo encuentra condiciones suficientemente estables, no cuando se le impone un estado.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-num">— 02</span>
+        <h4>El sistema nervioso prioriza seguridad</h4>
+        <p>Antes del aprendizaje, antes del vínculo, antes de la regulación: el cuerpo evalúa si es posible estar disponible. Cuando no lo es, reorganiza sus recursos hacia la protección. Eso no es resistencia. Es fisiología.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-num">— 03</span>
+        <h4>La co-regulación precede a la autorregulación</h4>
+        <p>La capacidad de regularse en soledad se construye sobre experiencias previas de regulación en relación. No hay autonomía sin sostén previo. El vínculo no es complemento: es condición.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-num">— 04</span>
+        <h4>El acceso cognitivo depende del estado corporal</h4>
+        <p>El pensamiento, la atención y el aprendizaje no son funciones independientes del cuerpo. Son posibles en la medida en que el estado fisiológico los permite. Un sistema en alerta no aprende porque no puede.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-num">— 05</span>
+        <h4>La emoción es proceso, no evento</h4>
+        <p>Una emoción no ocurre en un instante. Se organiza como proceso corporal que necesita tiempo, sostén y vínculo para reorganizarse. Apresurar ese proceso no lo resuelve: lo interrumpe.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-num">— 06</span>
+        <h4>La conducta es expresión, no origen</h4>
+        <p>Lo que vemos —la agitación, la retirada, el colapso— no es el punto de partida del proceso. Es su manifestación visible. Leer desde ahí es leer tarde. El cuerpo ya habló antes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     AUTHORITY
+════════════════════════════════ -->
+<section id="authority">
+  <div class="container">
+    <div class="authority-inner">
+      <div class="authority-portrait fade-up">
+        <div class="portrait-frame">
+          <div class="portrait-placeholder">
+            — Foto de María —<br><br>
+            <span style="font-size: 0.6rem; opacity: 0.6;">Reemplazar con imagen profesional</span>
+          </div>
+        </div>
+        <div class="portrait-caption">
+          <strong>María E. Reyes</strong>
+          <span>M.S., CCC-SLP · Fonoaudióloga Clínica</span>
+        </div>
+      </div>
+
+      <div class="authority-bio fade-up">
+        <span class="label" style="display: block; margin-bottom: 24px;">Sobre la autora</span>
+        <h2 style="margin-bottom: 28px;">Acompañar desde el cuerpo,<br>no desde la teoría</h2>
+
+        <p>Este trabajo nació de una pregunta que me ha acompañado durante años: desde dónde miramos cuando intentamos comprender a otra persona.</p>
+
+        <p>No surgió como una inquietud teórica. Surgió en la práctica cotidiana, en el encuentro con niños y familias, y en la sensación persistente de que muchas veces intervenimos antes de haber escuchado lo suficiente.</p>
+
+        <p>Con el tiempo, fui reconociendo que aquello que buscaba comprender no se expresaba primero en las palabras ni en la conducta, sino en la forma en que cada cuerpo se organiza para estar en el mundo. Esa observación fue transformando mi manera de acompañar, de esperar y de intervenir.</p>
+
+        <p>Soy fonoaudióloga con más de una década de trabajo clínico con personas autistas y sus familias. Escribí <em>Conectar desde el cuerpo</em> como una invitación a detenernos un poco más. A revisar nuestra posición al acompañar. Y a recordar que toda comprensión profunda comienza por la manera en que nos acercamos al otro.</p>
+
+        <div class="credentials">
+          <span class="credential">M.S. Comunicación y Trastornos del Lenguaje</span>
+          <span class="credential">CCC-SLP · ASHA</span>
+          <span class="credential">Trabajo clínico con autismo</span>
+          <span class="credential">Investigación interoceptiva</span>
+          <span class="credential">Autora · NDC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     EDUCATION
+════════════════════════════════ -->
+<section id="education">
+  <div class="container">
+    <div class="section-header-full fade-up">
+      <span class="label">Pilares de formación</span>
+      <h2>Cinco áreas de lectura<br>para entender la experiencia<br><em style="font-style:italic; color:var(--terracotta);">desde el cuerpo</em></h2>
+      <div class="divider"></div>
+      <p>NDC organiza su contenido en cinco campos conceptuales que se sostienen entre sí. No son temas separados: son dimensiones de un mismo proceso corporal.</p>
+    </div>
+
+    <div class="pillars-grid fade-up">
+
+      <div class="pillar-card">
+        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="18" stroke="#9B6B4A" stroke-width="1"/>
+          <circle cx="22" cy="22" r="10" stroke="#9B6B4A" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="22" cy="22" r="4" fill="#9B6B4A" opacity="0.5"/>
+        </svg>
+        <h3>Interocepción</h3>
+        <p>Qué es, cómo funciona y por qué es el fundamento de toda experiencia humana. Una lectura que va desde la biología hasta la implicación clínica.</p>
+        <a href="#" class="read-more">Leer más →</a>
+      </div>
+
+      <div class="pillar-card">
+        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 22 Q22 8 36 22 Q22 36 8 22Z" stroke="#7a8c72" stroke-width="1" fill="none"/>
+          <path d="M14 22 Q22 14 30 22 Q22 30 14 22Z" stroke="#7a8c72" stroke-width="1" fill="none" opacity="0.6"/>
+          <circle cx="22" cy="22" r="3" fill="#7a8c72" opacity="0.5"/>
+        </svg>
+        <h3>Regulación</h3>
+        <p>La regulación no es control ni supresión. Es organización fisiológica. Entender esto cambia completamente el diseño de la intervención y el acompañamiento.</p>
+        <a href="#" class="read-more">Leer más →</a>
+      </div>
+
+      <div class="pillar-card">
+        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 32 C10 20 16 14 22 12 C28 14 34 20 34 32" stroke="#9B6B4A" stroke-width="1" fill="none"/>
+          <path d="M16 32 C16 23 19 18 22 16 C25 18 28 23 28 32" stroke="#9B6B4A" stroke-width="1" fill="none" opacity="0.6"/>
+          <line x1="22" y1="32" x2="22" y2="12" stroke="#9B6B4A" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+        <h3>Sistema nervioso</h3>
+        <p>El sistema nervioso como red viva que vincula al cuerpo con su contexto. Cómo se organiza, cómo prioriza seguridad y qué condiciones necesita para sostener apertura y aprendizaje.</p>
+        <a href="#" class="read-more">Leer más →</a>
+      </div>
+
+      <div class="pillar-card">
+        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="28" height="20" rx="1" stroke="#C4A882" stroke-width="1"/>
+          <path d="M8 20h28M16 12v20" stroke="#C4A882" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="28" cy="22" r="3" fill="#C4A882" opacity="0.4"/>
+        </svg>
+        <h3>Experiencia autista</h3>
+        <p>Una lectura interoceptiva del autismo: cómo se organiza la experiencia en un sistema nervioso con otra arquitectura de registro y predicción corporal. Sin déficit. Con especificidad.</p>
+        <a href="#" class="read-more">Leer más →</a>
+      </div>
+
+      <div class="pillar-card">
+        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="22" r="8" stroke="#7a8c72" stroke-width="1"/>
+          <circle cx="28" cy="22" r="8" stroke="#7a8c72" stroke-width="1"/>
+          <path d="M20 18 Q22 22 24 18" stroke="#7a8c72" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M20 26 Q22 22 24 26" stroke="#7a8c72" stroke-width="1" fill="none" opacity="0.6"/>
+        </svg>
+        <h3>Co-regulación</h3>
+        <p>La regulación no ocurre en soledad. La presencia del otro modula el cuerpo. Qué significa co-regular, cómo se hace y por qué es la condición que precede a cualquier otro aprendizaje.</p>
+        <a href="#" class="read-more">Leer más →</a>
+      </div>
+
+      <div class="pillar-card" style="background: var(--paper); border: 1px solid var(--bone);">
+        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 34 L22 10 L32 34" stroke="#9B6B4A" stroke-width="1" fill="none"/>
+          <path d="M16 26h16" stroke="#9B6B4A" stroke-width="1" opacity="0.5"/>
+          <circle cx="22" cy="10" r="2.5" fill="#9B6B4A" opacity="0.4"/>
+        </svg>
+        <h3>Arquitectura de<br>la experiencia</h3>
+        <p>El modelo integrador: cómo se articulan interocepción, regulación, emoción, vínculo y cognición en un ciclo continuo. Un mapa conceptual para leer antes de intervenir.</p>
+        <a href="#" class="read-more">Leer más →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     VALUE LADDER
+════════════════════════════════ -->
+<section id="ladder">
+  <div class="container">
+    <div class="section-header-full fade-up">
+      <span class="label">Camino de formación</span>
+      <h2 style="color: var(--paper);">Un recorrido hacia<br><em style="font-style:italic; color:var(--clay);">la comprensión profunda</em></h2>
+      <div class="divider" style="background: var(--terracotta);"></div>
+      <p>NDC no ofrece atajos. Ofrece un camino ordenado de profundización. Desde la introducción conceptual hasta la práctica clínica fundamentada.</p>
+    </div>
+
+    <div class="ladder-items fade-up">
+
+      <div class="ladder-item featured">
+        <div class="ladder-step">01</div>
+        <div class="ladder-content">
+          <h3>Conectar desde el cuerpo</h3>
+          <p>El libro. Una lectura interoceptiva de la experiencia autista. El fundamento conceptual de todo el trabajo de NDC. Punto de entrada al paradigma.</p>
+        </div>
+        <div class="ladder-tag">Disponible ahora</div>
+      </div>
+
+      <div class="ladder-item">
+        <div class="ladder-step">02</div>
+        <div class="ladder-content">
+          <h3>Guía de introducción</h3>
+          <p>Introducción gratuita a la interocepción. Conceptual y reflexiva. Para quienes acompañan y quieren empezar a leer desde el cuerpo.</p>
+        </div>
+        <div class="ladder-tag">Descarga gratuita</div>
+      </div>
+
+      <div class="ladder-item">
+        <div class="ladder-step">03</div>
+        <div class="ladder-content">
+          <h3>Cuaderno de trabajo</h3>
+          <p>Herramientas prácticas de observación interoceptiva para terapeutas, educadores y familias. Ejercicios de lectura corporal aplicada.</p>
+        </div>
+        <div class="ladder-tag">Próximamente</div>
+      </div>
+
+      <div class="ladder-item">
+        <div class="ladder-step">04</div>
+        <div class="ladder-content">
+          <h3>Taller intensivo</h3>
+          <p>Formación en vivo o grabada. Marco teórico, aplicación clínica y práctica supervisada. Para profesionales que trabajan con personas neurodivergentes.</p>
+        </div>
+        <div class="ladder-tag soon">Próximamente</div>
+      </div>
+
+      <div class="ladder-item">
+        <div class="ladder-step">05</div>
+        <div class="ladder-content">
+          <h3>Curso online</h3>
+          <p>Formación profunda y estructurada. Cinco módulos. Interocepción, regulación, autismo, co-regulación y aplicación clínica integradora.</p>
+        </div>
+        <div class="ladder-tag soon">En desarrollo</div>
+      </div>
+
+      <div class="ladder-item">
+        <div class="ladder-step">06</div>
+        <div class="ladder-content">
+          <h3>Certificación NDC</h3>
+          <p>Para profesionales que quieren integrar el marco interoceptivo como fundamento de su práctica. Supervisión, comunidad y acreditación.</p>
+        </div>
+        <div class="ladder-tag soon">Futuro</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     LEAD MAGNET
+════════════════════════════════ -->
+<section id="magnet">
+  <div class="container">
+    <div class="magnet-inner">
+      <div class="magnet-content fade-up">
+        <span class="label" style="display: block; margin-bottom: 20px;">Recurso gratuito</span>
+        <h2>Introducción a la interocepción</h2>
+        <div class="divider" style="background: rgba(196,168,130,0.5);"></div>
+        <p>Una guía conceptual y reflexiva para quienes acompañan a personas neurodivergentes y quieren empezar a leer la experiencia desde el cuerpo.</p>
+
+        <ul class="magnet-list">
+          <li>Qué es la interocepción y por qué cambia la forma de leer la conducta</li>
+          <li>La arquitectura corporal de la experiencia: un mapa desde las señales internas hasta la respuesta observable</li>
+          <li>Qué significa regular desde el cuerpo (no desde el control)</li>
+          <li>Cinco preguntas para empezar a leer interoceptivamente antes de intervenir</li>
+          <li>El rol del vínculo en la organización fisiológica</li>
+        </ul>
+
+        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.45);">Diseñado para terapeutas, educadores, coaches y familias. Sin hype. Sin promesas. Con la profundidad que el tema merece.</p>
+      </div>
+
+      <div class="magnet-form fade-up">
+        <h3>Acceder a la guía</h3>
+        <p>Ingresa tus datos y recibirás la guía en tu correo.</p>
+
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tu@correo.com">
+        </div>
+
+        <div class="form-group">
+          <label>Rol profesional</label>
+          <select>
+            <option value="" disabled selected>Selecciona tu rol</option>
+            <option>Terapeuta ocupacional</option>
+            <option>Fonoaudiólogo / SLP</option>
+            <option>Psicólogo</option>
+            <option>Educador</option>
+            <option>Coach</option>
+            <option>Familiar de persona autista</option>
+            <option>Otro profesional de salud</option>
+          </select>
+        </div>
+
+        <button class="btn-white" onclick="alert('¡Gracias! Recibirás la guía en tu correo pronto.')">
+          Recibir la guía gratuita
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <p class="form-note">Sin spam. Sin ventas disfrazadas de contenido. Solo información rigurosa y útil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     TRUST / TESTIMONIALS
+════════════════════════════════ -->
+<section id="trust">
+  <div class="container">
+    <div class="section-header-full fade-up">
+      <span class="label">Validación profesional</span>
+      <h2>Lo que dicen quienes<br><em style="font-style:italic; color:var(--terracotta);">ya leen desde el cuerpo</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="testimonials-grid fade-up">
+      <div class="testimonial">
+        <blockquote>"Este marco le puso nombre a algo que yo ya intuía en la práctica pero no podía articular. Cambió completamente cómo evalúo y cómo acompaño a mis pacientes autistas."</blockquote>
+        <div class="testimonial-author">
+          <strong>Valentina R.</strong>
+          <span>Terapeuta Ocupacional · Chile</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <blockquote>"Por primera vez entendí por qué mi hijo no podía regularse con las estrategias que yo le enseñaba. El cuerpo necesitaba algo antes. Necesitaba que yo estuviera presente de otra manera."</blockquote>
+        <div class="testimonial-author">
+          <strong>Madre de niño autista</strong>
+          <span>Argentina</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <blockquote>"El libro de María me devolvió la brújula clínica. No como un protocolo, sino como una forma de escuchar. Eso es mucho más valioso que cualquier técnica."</blockquote>
+        <div class="testimonial-author">
+          <strong>Carlos M.</strong>
+          <span>Psicólogo clínico · España</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-logos fade-up">
+      <span class="trust-logo-item">ASHA – American Speech-Language-Hearing Association</span>
+      <span class="trust-logo-item" style="opacity:0.3;">·</span>
+      <span class="trust-logo-item">Trabajo clínico con autismo</span>
+      <span class="trust-logo-item" style="opacity:0.3;">·</span>
+      <span class="trust-logo-item">M.S. Comunicación y Trastornos del Lenguaje</span>
+      <span class="trust-logo-item" style="opacity:0.3;">·</span>
+      <span class="trust-logo-item">CCC-SLP</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     FINAL CTA
+════════════════════════════════ -->
+<section id="final-cta">
+  <div class="container">
+    <div class="fade-up">
+      <span class="label" style="display: block; text-align: center; margin-bottom: 20px;">Empieza aquí</span>
+      <h2>Cuando el cuerpo ya habló,<br>y uno empieza<br><em style="font-style:italic; color:var(--terracotta);">a escuchar</em></h2>
+      <div class="divider" style="margin: 28px auto;"></div>
+      <p style="text-align: center; color: var(--text-secondary); max-width: 540px; margin: 0 auto 48px;">NDC es un marco de lectura, no una lista de técnicas. El objetivo no es que hagas más. Es que te detengas lo suficiente como para leer desde donde siempre debiste empezar.</p>
+
+      <div class="final-actions">
+        <a href="#magnet" class="btn-primary">
+          Acceder a la guía gratuita
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#concept" class="btn-secondary">Explorar el marco conceptual</a>
+      </div>
+
+      <p style="text-align: center; margin-top: 56px; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--text-light); max-width: 480px; margin-left: auto; margin-right: auto;">
+        "Antes de que exista conciencia reflexiva o lenguaje,<br>el cuerpo ya está registrando."
+      </p>
+      <p style="text-align: center; margin-top: 12px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); opacity: 0.6;">
+        — Conectar desde el cuerpo · María E. Reyes
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        NDC
+        <span>Neurodiversidad Consciente</span>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#concept">Marco conceptual</a></li>
+        <li><a href="#education">Recursos</a></li>
+        <li><a href="#ladder">Formación</a></li>
+        <li><a href="#magnet">Guía gratuita</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+
+      <p class="footer-copy">© 2026 NDC – Neurodiversidad Consciente · María E. Reyes</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Stagger children if present
+        const children = entry.target.querySelectorAll('.pillar-card, .principle, .ladder-item, .testimonial, .arch-layer, .audience-tag');
+        children.forEach((child, i) => {
+          child.style.transitionDelay = `${i * 80}ms`;
+        });
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll behavior
+  let lastY = 0;
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 80) {
+      nav.style.boxShadow = '0 2px 24px rgba(26,24,20,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+    lastY = y;
+  });
+</script>
+
+</body>
+</html>
